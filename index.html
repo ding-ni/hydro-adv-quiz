@@ -426,7 +426,7 @@
     @media (max-width: 480px) {
       .chip-row { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: 100%; padding-bottom: 2px; }
       .chip-row::-webkit-scrollbar { display: none; }
-      .chip { flex-shrink: 0; padding: 4px 10px; font-size: 12.5px; }
+      .chip { flex-shrink: 0; padding: 4px 8.5px; font-size: 12px; }
       .controls { gap: 8px; margin-bottom: 11px; }
     }
     .seg {
@@ -509,6 +509,124 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
       color: var(--ink-faint);
+    }
+    .review-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .new-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+    }
+    .review-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .rv-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .rv-box {
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .rv-box b {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+    .rv-box.due b { color: var(--bad); }
+    .rv-box.wait b { color: var(--warn); }
+    .rv-box.ok b { color: var(--ok); }
+    .rv-box span { font-size: 11.5px; color: var(--ink-soft); }
+    .rv-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 420px) {
+      .rv-actions { grid-template-columns: 1fr; }
+    }
+    .rv-dots {
+      display: inline-flex;
+      gap: 3px;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .rv-dots i {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      display: inline-block;
+    }
+    .rv-dots i.on { background: var(--ok); }
+    .due-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: var(--bad-bg);
+      color: var(--bad);
+    }
+    .due-tag.wait { background: var(--warn-bg); color: var(--warn); }
+    .due-tag.done { background: var(--ok-bg); color: var(--ok); }
+    .sheet-cell.is-review {
+      box-shadow: inset 0 -2.5px 0 var(--warn);
+    }
+    .sheet-cell.s-ok.is-review {
+      box-shadow: inset 0 -2.5px 0 var(--ok);
+    }
+    .ratio-seg {
+      display: inline-flex;
+      background: var(--surface-2);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .ratio-seg button {
+      border: none;
+      background: transparent;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+    .ratio-seg button.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+    .rv-rule-note {
+      font-size: 12px;
+      color: var(--ink-faint);
+      margin-top: 10px;
+      line-height: 1.5;
     }
     .wrong-flag {
       font-size: 11.5px;
@@ -1245,10 +1363,14 @@
       z-index: 80;
       background: #142B2F;
       color: #F4FAF9;
-      padding: 9px 18px;
+      padding: 8px 16px;
       border-radius: 99px;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 600;
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
       box-shadow: 0 8px 24px rgba(0,0,0,0.25);
       pointer-events: none;
       animation: toastIn 0.2s ease;
@@ -1293,7 +1415,7 @@
     </div>
     <nav class="tabs-bar" aria-label="主导航">
       <button class="tab-btn active" data-tab="daily">今日练习 <span class="tab-badge" id="badge-daily">0/80</span></button>
-      <button class="tab-btn" data-tab="wrong">错题本 <span class="tab-badge" id="badge-wrong">0</span></button>
+      <button class="tab-btn" data-tab="wrong">复习 <span class="tab-badge" id="badge-wrong">0</span></button>
       <button class="tab-btn" data-tab="bank">完整题库 <span class="tab-badge">708</span></button>
     </nav>
   </header>
@@ -1310,7 +1432,7 @@
           <div>
             <div class="hero-date" id="hero-date">2026-12-25 · 第 1 套</div>
             <div class="hero-title" id="hero-title">今日 80 题已就绪</div>
-            <div class="hero-desc">原题库随机抽取 · 完全乱序 · 同日零重复</div>
+            <div class="hero-desc" id="hero-desc">原题库随机抽取 · 完全乱序 · 错题自动混入循环复习</div>
           </div>
           <div class="hero-actions">
             <button class="hero-btn" id="btn-new-set" title="重新随机抽取一套80题">
@@ -1339,6 +1461,7 @@
           <button class="chip" data-filter="fill">填空 <span class="chip-cnt" id="fc-fill">20</span></button>
           <button class="chip" data-filter="judge">判断 <span class="chip-cnt" id="fc-judge">20</span></button>
           <button class="chip" data-filter="choice">选择 <span class="chip-cnt" id="fc-choice">40</span></button>
+          <button class="chip" data-filter="review">回炉 <span class="chip-cnt" id="fc-review">0</span></button>
           <button class="chip" data-filter="wrong">错题 <span class="chip-cnt" id="fc-wrong">0</span></button>
         </div>
         <div class="mode-pills">
@@ -1379,6 +1502,7 @@
               <span><i class="leg-dot" style="background:var(--fill-ink)"></i>填空</span>
               <span><i class="leg-dot" style="background:var(--judge-ink)"></i>判断</span>
               <span><i class="leg-dot" style="background:var(--choice-ink)"></i>选择</span>
+              <span><i class="leg-dot" style="background:var(--warn)"></i>回炉</span>
               <span><i class="leg-dot" style="background:var(--ok)"></i>对</span>
               <span><i class="leg-dot" style="background:var(--bad)"></i>错</span>
             </div>
@@ -1389,18 +1513,38 @@
       </div>
     </section>
 
-    <!-- ========== WRONG BOOK TAB ========== -->
+    <!-- ========== REVIEW / WRONG BOOK TAB ========== -->
     <section id="view-wrong" class="hidden">
+      <div class="review-summary">
+        <div class="rv-grid">
+          <div class="rv-box due"><b id="rv-due">0</b><span>今日到期</span></div>
+          <div class="rv-box wait"><b id="rv-wait">0</b><span>间隔巩固中</span></div>
+          <div class="rv-box ok"><b id="rv-mastered">0</b><span>已掌握归档</span></div>
+        </div>
+        <div class="rv-actions">
+          <button class="btn-primary" id="btn-retry-due" style="min-height:44px; font-size:14px;">专攻今日到期 (0)</button>
+          <button class="btn-secondary" id="btn-retry-wrong" style="min-height:44px; font-size:14px;">未掌握循环练 (0)</button>
+        </div>
+        <div class="rv-rule-note" style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px;">
+          <span>间隔规则：答错立即进下套；后按 <strong>次日 → 3天后</strong> 自动混入每日 80 题，连对 <strong>3 轮</strong>标为已掌握。</span>
+          <button class="wrong-flag" id="btn-clear-wrong" style="flex-shrink:0; padding:3px 9px;">清空</button>
+        </div>
+      </div>
+
+      <div class="controls" style="margin-bottom:8px;">
+        <div class="chip-row" id="wrong-stage-filters">
+          <button class="chip active" data-wsfilter="due">待复习 <span class="chip-cnt" id="wsc-due">0</span></button>
+          <button class="chip" data-wsfilter="wait">间隔中 <span class="chip-cnt" id="wsc-wait">0</span></button>
+          <button class="chip" data-wsfilter="mastered">已掌握 <span class="chip-cnt" id="wsc-mastered">0</span></button>
+          <button class="chip" data-wsfilter="all">全部 <span class="chip-cnt" id="wsc-all">0</span></button>
+        </div>
+      </div>
       <div class="controls">
         <div class="chip-row" id="wrong-filters">
-          <button class="chip active" data-wfilter="all">全部 <span class="chip-cnt" id="wc-all">0</span></button>
+          <button class="chip active" data-wfilter="all">全题型 <span class="chip-cnt" id="wc-all">0</span></button>
           <button class="chip" data-wfilter="fill">填空 <span class="chip-cnt" id="wc-fill">0</span></button>
           <button class="chip" data-wfilter="judge">判断 <span class="chip-cnt" id="wc-judge">0</span></button>
           <button class="chip" data-wfilter="choice">选择 <span class="chip-cnt" id="wc-choice">0</span></button>
-        </div>
-        <div class="mode-pills">
-          <button class="btn-primary" id="btn-retry-wrong" style="min-height:38px; padding:6px 14px; font-size:13.5px;">重练错题</button>
-          <button class="btn-secondary" id="btn-clear-wrong" style="min-height:38px; padding:6px 12px; font-size:13px;">清空</button>
         </div>
       </div>
       <div id="wrong-stage"></div>
@@ -1449,6 +1593,7 @@
         <span><i class="leg-dot" style="background:var(--fill-ink)"></i>填空</span>
         <span><i class="leg-dot" style="background:var(--judge-ink)"></i>判断</span>
         <span><i class="leg-dot" style="background:var(--choice-ink)"></i>选择</span>
+        <span><i class="leg-dot" style="background:var(--warn)"></i>回炉</span>
         <span><i class="leg-dot" style="background:var(--ok)"></i>对</span>
         <span><i class="leg-dot" style="background:var(--bad)"></i>错</span>
       </div>
@@ -1463,6 +1608,18 @@
       <div class="modal-head">
         <div class="modal-title">设置与学习数据</div>
         <button class="close-btn" data-close="modal-settings" aria-label="关闭">×</button>
+      </div>
+      <div class="set-row" style="flex-wrap:wrap;">
+        <div>
+          <div class="set-label">错题自动混入比例</div>
+          <div class="set-desc">每套 80 题优先随机分配到期错题，其余优先新题轮换</div>
+        </div>
+        <div class="ratio-seg" id="opt-ratio">
+          <button data-ratio="0">关</button>
+          <button data-ratio="0.2">20%</button>
+          <button data-ratio="0.35">35%</button>
+          <button data-ratio="0.6">60%</button>
+        </div>
       </div>
       <div class="set-row">
         <div>
@@ -1524,6 +1681,8 @@
     const STORE_KEY = 'hydro_adv_study_v1';
     const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
     const DAILY_COUNTS = { fill: 20, judge: 20, choice: 40 };
+    const REVIEW_INTERVALS = [0, 1, 3]; // stage 0=立即/当日, 1=次日, 2=3天后; 第3次答对 -> mastered!
+    const MASTER_STREAK = 3;
 
     // ==================== Utilities ====================
     function todayStr() {
@@ -1630,18 +1789,44 @@
       return {
         theme: 'light',
         autoNext: false,
+        reviewRatio: 0.35,      // 0 | 0.2 | 0.35 | 0.6
         setIdxByDate: {},       // { '2026-12-25': 1 }
-        sessions: {},           // { '2026-12-25#1': { answers: { [qIndex]: {...} } } }
-        wrongBook: {},          // { [itemId]: { count, streak, lastAt, type } }
+        sessions: {},           // { '2026-12-25#1': { plan: [...], answers: {}, stats: {...} } }
+        wrongBook: {},          // { [itemId]: { count, stage, streak, nextDue, lastAt, type, mastered, reviews } }
+        seenMap: {},            // { [itemId]: { n, lastAt } }
         checkins: {},           // { '2026-12-25': true }
       };
+    }
+
+    function migrateStore(rawObj) {
+      const s = { ...defaultStore(), ...(rawObj || {}) };
+      if (typeof s.reviewRatio !== 'number') s.reviewRatio = 0.35;
+      if (!s.seenMap || typeof s.seenMap !== 'object') s.seenMap = {};
+      if (!s.wrongBook || typeof s.wrongBook !== 'object') s.wrongBook = {};
+      if (!s.sessions || typeof s.sessions !== 'object') s.sessions = {};
+      if (!s.checkins || typeof s.checkins !== 'object') s.checkins = {};
+      if (!s.setIdxByDate || typeof s.setIdxByDate !== 'object') s.setIdxByDate = {};
+      const today = todayStr();
+      Object.keys(s.wrongBook).forEach(id => {
+        const w = s.wrongBook[id];
+        if (!w || !BANK_MAP[id]) { delete s.wrongBook[id]; return; }
+        if (typeof w.count !== 'number') w.count = 1;
+        if (typeof w.streak !== 'number') w.streak = 0;
+        if (typeof w.stage !== 'number') w.stage = Math.min(2, w.streak);
+        if (!w.type) w.type = BANK_MAP[id].type;
+        if (!w.lastAt) w.lastAt = today;
+        if (!w.nextDue) w.nextDue = w.stage === 0 ? today : addDays(w.lastAt, REVIEW_INTERVALS[w.stage] || 1);
+        if (typeof w.mastered !== 'boolean') w.mastered = false;
+        if (typeof w.reviews !== 'number') w.reviews = 0;
+      });
+      return s;
     }
 
     function loadStore() {
       try {
         const raw = localStorage.getItem(STORE_KEY);
         if (!raw) return defaultStore();
-        return { ...defaultStore(), ...JSON.parse(raw) };
+        return migrateStore(JSON.parse(raw));
       } catch (e) {
         return defaultStore();
       }
@@ -1658,13 +1843,15 @@
       today: todayStr(),
       setIdx: 1,
       quiz: [],               // Current 80 shuffled question objects
-      retryMode: false,       // True when practicing wrong-book session
+      retryMode: false,       // True when practicing dedicated wrong/due session
+      retryLabel: '',
       retryQuiz: [],
       retryAnswers: {},
-      filter: 'all',          // all | fill | judge | choice | wrong
+      filter: 'all',          // all | fill | judge | choice | review | wrong
       mode: 'quiz',           // quiz | mem
       layout: 'card',         // card | list
       curPos: 0,              // Index within filtered list
+      wrongStageFilter: 'due',// due | wait | mastered | all
       wrongFilter: 'all',
       bankSec: 'fill',
       bankQuery: '',
@@ -1685,7 +1872,41 @@
       return state.retryMode ? state.retryQuiz : state.quiz;
     }
 
-    // ==================== Quiz Generation (Zero-Overlap Daily Draw) ====================
+    function daysDiff(fromStr, toStr) {
+      const [y1, m1, d1] = fromStr.split('-').map(Number);
+      const [y2, m2, d2] = toStr.split('-').map(Number);
+      return Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
+    }
+
+    function wrongStatus(w) {
+      if (!w) return 'none';
+      if (w.mastered) return 'mastered';
+      if ((w.nextDue || state.today) <= state.today) return 'due';
+      return 'wait';
+    }
+
+    function formatDueLabel(w) {
+      if (w.mastered) return { text: '已掌握', cls: 'done' };
+      const diff = daysDiff(state.today, w.nextDue || state.today);
+      if (diff <= 0) return { text: w.stage === 0 ? '待攻克' : '今日到期', cls: '' };
+      if (diff === 1) return { text: '明天复习', cls: 'wait' };
+      return { text: `${diff}天后复习`, cls: 'wait' };
+    }
+
+    function getWrongCounts() {
+      const wb = state.store.wrongBook;
+      let due = 0, wait = 0, mastered = 0;
+      Object.keys(wb).forEach(id => {
+        if (!BANK_MAP[id]) return;
+        const st = wrongStatus(wb[id]);
+        if (st === 'due') due++;
+        else if (st === 'wait') wait++;
+        else if (st === 'mastered') mastered++;
+      });
+      return { due, wait, mastered, unmastered: due + wait, total: due + wait + mastered };
+    }
+
+    // ==================== Quiz Generation (Spaced Review + Full-Bank Cycle) ====================
     function pickDistinct(pool, count, usedKeys, rng) {
       const shuffled = shuffle(pool, rng);
       const chosen = [];
@@ -1707,7 +1928,90 @@
       return chosen;
     }
 
-    function buildJudgeInstance(src, forceTruth, rng) {
+    // Priority picker: 1) due wrong items (stage 0 first, then due stage>0), 2) unseen items, 3) least-seen/oldest items
+    function pickSmartForType(type, totalCount, usedKeys, rng, ratio, seenMap, wrongBook) {
+      const pool = BANK[type];
+      const maxWrong = Math.round(totalCount * ratio);
+      const chosen = [];
+      const chosenIds = new Set();
+      let reviewCount = 0;
+      let newCount = 0;
+
+      // Helper to try picking from an ordered candidate array while avoiding same-day stem overlap
+      function tryTake(cands, limit, markTag) {
+        let taken = 0;
+        for (const item of cands) {
+          if (taken >= limit || chosen.length >= totalCount) break;
+          if (chosenIds.has(item.id)) continue;
+          const k = stemKey(item.s);
+          if (usedKeys.has(k)) continue;
+          usedKeys.add(k);
+          chosenIds.add(item.id);
+          chosen.push({ item, ...markTag(item) });
+          taken++;
+        }
+        return taken;
+      }
+
+      // 1) Wrong items due today (stage 0 urgent first, then stage >= 1 due)
+      if (maxWrong > 0) {
+        const urgentDue = shuffle(
+          pool.filter(it => {
+            const w = wrongBook[it.id];
+            return w && !w.mastered && (w.nextDue || state.today) <= state.today && (w.stage || 0) === 0;
+          }),
+          rng
+        );
+        const intervalDue = shuffle(
+          pool.filter(it => {
+            const w = wrongBook[it.id];
+            return w && !w.mastered && (w.nextDue || state.today) <= state.today && (w.stage || 0) > 0;
+          }),
+          rng
+        );
+        reviewCount += tryTake(urgentDue, maxWrong, it => ({ fromWrong: true, isNew: false, reviewStreak: (wrongBook[it.id] && wrongBook[it.id].streak) || 0 }));
+        if (reviewCount < maxWrong) {
+          reviewCount += tryTake(intervalDue, maxWrong - reviewCount, it => ({ fromWrong: true, isNew: false, reviewStreak: (wrongBook[it.id] && wrongBook[it.id].streak) || 0 }));
+        }
+      }
+
+      // 2) Never-seen items first (cycle smoothly through entire bank!)
+      const unseen = shuffle(
+        pool.filter(it => !chosenIds.has(it.id) && !(seenMap[it.id] && seenMap[it.id].n > 0)),
+        rng
+      );
+      newCount += tryTake(unseen, totalCount - chosen.length, () => ({ fromWrong: false, isNew: true, reviewStreak: 0 }));
+
+      // 3) Least-recently-seen / fewest-seen items (full-bank looping)
+      if (chosen.length < totalCount) {
+        const rest = shuffle(pool.filter(it => !chosenIds.has(it.id)), rng).sort((a, b) => {
+          const sa = seenMap[a.id] || { n: 0, lastAt: '0000-00-00' };
+          const sb = seenMap[b.id] || { n: 0, lastAt: '0000-00-00' };
+          if (sa.n !== sb.n) return sa.n - sb.n;
+          return (sa.lastAt || '').localeCompare(sb.lastAt || '');
+        });
+        tryTake(rest, totalCount - chosen.length, () => ({ fromWrong: false, isNew: false, reviewStreak: 0 }));
+      }
+
+      // 4) Fallback if strict stem dedup left any gap
+      if (chosen.length < totalCount) {
+        const fallback = shuffle(pool.filter(it => !chosenIds.has(it.id)), rng);
+        for (const item of fallback) {
+          if (chosen.length >= totalCount) break;
+          chosenIds.add(item.id);
+          const w = wrongBook[item.id];
+          const fw = !!(w && !w.mastered && (w.nextDue || state.today) <= state.today);
+          const isN = !(seenMap[item.id] && seenMap[item.id].n > 0);
+          chosen.push({ item, fromWrong: fw, isNew: !fw && isN, reviewStreak: fw ? (w.streak || 0) : 0 });
+          if (fw) reviewCount++;
+          else if (isN) newCount++;
+        }
+      }
+
+      return { chosen, reviewCount, newCount };
+    }
+
+    function buildJudgeInstance(src, forceTruth, rng, meta = {}) {
       const isTrue = forceTruth;
       if (isTrue) {
         return {
@@ -1719,13 +2023,14 @@
           corrects: src.a.slice(),
           isTrue: true,
           changed: [],
+          fromWrong: !!meta.fromWrong,
+          isNew: !!meta.isNew,
+          reviewStreak: meta.reviewStreak || 0,
         };
       }
-      // Build a FALSE statement by swapping 1 (or occasionally 2) blanks with distractor(s)
       const displayed = src.a.slice();
       const changed = [];
       if (src.m === 1) {
-        // Per-blank distractors (e.g. J012)
         const bIdx = Math.floor(rng() * src.a.length);
         const dList = src.d[bIdx];
         const wrongVal = dList[Math.floor(rng() * dList.length)];
@@ -1747,10 +2052,13 @@
         corrects: src.a.slice(),
         isTrue: false,
         changed,
+        fromWrong: !!meta.fromWrong,
+        isNew: !!meta.isNew,
+        reviewStreak: meta.reviewStreak || 0,
       };
     }
 
-    function buildChoiceInstance(src, rng) {
+    function buildChoiceInstance(src, rng, meta = {}) {
       const correct = src.o[0];
       const opts = shuffle(src.o, rng);
       const ansIdx = opts.indexOf(correct);
@@ -1762,88 +2070,281 @@
         options: opts,
         ansIdx,
         answer: correct,
+        fromWrong: !!meta.fromWrong,
+        isNew: !!meta.isNew,
+        reviewStreak: meta.reviewStreak || 0,
       };
     }
 
-    function buildFillInstance(src) {
+    function buildFillInstance(src, meta = {}) {
       return {
         type: 'fill',
         id: src.id,
         n: src.n,
         stem: src.s,
         answers: src.a.slice(),
+        fromWrong: !!meta.fromWrong,
+        isNew: !!meta.isNew,
+        reviewStreak: meta.reviewStreak || 0,
       };
     }
 
+    // Serialize / hydrate compact quiz plan so reloads never reshuffle today's 80 questions!
+    function serializePlanItem(q) {
+      const base = { id: q.id, t: q.type };
+      if (q.fromWrong) { base.fw = 1; base.rs = q.reviewStreak || 0; }
+      if (q.isNew) base.nw = 1;
+      if (q.type === 'choice') {
+        const src = BANK_MAP[q.id];
+        base.op = q.options.map(o => src.o.indexOf(o));
+      } else if (q.type === 'judge') {
+        base.tr = q.isTrue ? 1 : 0;
+        if (!q.isTrue) base.ch = q.changed;
+      }
+      return base;
+    }
+
+    function hydratePlan(plan) {
+      return plan.map((p, idx) => {
+        const src = BANK_MAP[p.id];
+        if (!src) return null;
+        if (p.t === 'fill') {
+          return { type: 'fill', id: src.id, n: src.n, stem: src.s, answers: src.a.slice(), fromWrong: !!p.fw, isNew: !!p.nw, reviewStreak: p.rs || 0, pos: idx };
+        }
+        if (p.t === 'choice') {
+          const opts = p.op.map(i => src.o[i]);
+          return { type: 'choice', id: src.id, n: src.n, stem: src.s, options: opts, ansIdx: opts.indexOf(src.o[0]), answer: src.o[0], fromWrong: !!p.fw, isNew: !!p.nw, reviewStreak: p.rs || 0, pos: idx };
+        }
+        const displayed = src.a.slice();
+        const changed = p.tr ? [] : (p.ch || []);
+        changed.forEach(c => { displayed[c.idx] = c.to; });
+        return { type: 'judge', id: src.id, n: src.n, stem: src.s, displayed, corrects: src.a.slice(), isTrue: !!p.tr, changed, fromWrong: !!p.fw, isNew: !!p.nw, reviewStreak: p.rs || 0, pos: idx };
+      }).filter(Boolean).map((q, i) => ({ ...q, pos: i }));
+    }
+
+    // Legacy pure-seeded generator (kept for tests & migrating old v1 in-progress sessions without .plan)
     function generateDailyQuiz(seedStr) {
       const rng = makeRng(seedStr);
       const usedKeys = new Set();
-
-      // 1) Pick 40 choice questions first
       const pickedChoice = pickDistinct(BANK.choice, DAILY_COUNTS.choice, usedKeys, rng);
-      // 2) Pick 20 judge questions avoiding same stems as chosen choices
       const pickedJudge = pickDistinct(BANK.judge, DAILY_COUNTS.judge, usedKeys, rng);
-      // 3) Pick 20 fill questions avoiding same stems as chosen choice+judge
       const pickedFill = pickDistinct(BANK.fill, DAILY_COUNTS.fill, usedKeys, rng);
+      const truths = shuffle(
+        Array.from({ length: DAILY_COUNTS.judge }, (_, i) => i < Math.floor(DAILY_COUNTS.judge / 2)),
+        rng
+      );
+      const all = [
+        ...pickedFill.map(it => buildFillInstance(it)),
+        ...pickedJudge.map((it, idx) => buildJudgeInstance(it, truths[idx], rng)),
+        ...pickedChoice.map(it => buildChoiceInstance(it, rng)),
+      ];
+      return shuffle(all, rng).map((q, idx) => ({ ...q, pos: idx }));
+    }
 
-      // Balanced T/F truth vector for the 20 judge questions (10 True + 10 False, shuffled!)
+    // Two-pass smart daily generator:
+    // Pass 1 reserves due wrong items across ALL 3 types FIRST (so new unseen choices never block a missed fill/judge!).
+    // Pass 2 fills remaining slots with unseen items first, then least-seen/oldest items (zero same-day stem overlap!).
+    function generateSmartDailyQuiz(seedStr, ratioOverride) {
+      const rng = makeRng(seedStr);
+      const ratio = typeof ratioOverride === 'number' ? ratioOverride : state.store.reviewRatio;
+      const usedKeys = new Set();
+      const seenMap = state.store.seenMap || {};
+      const wb = state.store.wrongBook || {};
+
+      const buckets = { choice: [], judge: [], fill: [] };
+      const chosenIds = { choice: new Set(), judge: new Set(), fill: new Set() };
+      const revCounts = { choice: 0, judge: 0, fill: 0 };
+      const newCounts = { choice: 0, judge: 0, fill: 0 };
+
+      function takeFrom(type, cands, limit, markFn) {
+        let taken = 0;
+        for (const item of cands) {
+          if (taken >= limit || buckets[type].length >= DAILY_COUNTS[type]) break;
+          if (chosenIds[type].has(item.id)) continue;
+          const k = stemKey(item.s);
+          if (usedKeys.has(k)) continue;
+          usedKeys.add(k);
+          chosenIds[type].add(item.id);
+          buckets[type].push({ item, ...markFn(item) });
+          taken++;
+        }
+        return taken;
+      }
+
+      // Pass 1: reserve due wrong items across all 3 types before any new item claims a stem key
+      ['choice', 'judge', 'fill'].forEach(type => {
+        const maxWrong = Math.round(DAILY_COUNTS[type] * ratio);
+        if (maxWrong <= 0) return;
+        const pool = BANK[type];
+        const urgentDue = shuffle(
+          pool.filter(it => {
+            const w = wb[it.id];
+            return w && !w.mastered && (w.nextDue || state.today) <= state.today && (w.stage || 0) === 0;
+          }),
+          rng
+        );
+        const intervalDue = shuffle(
+          pool.filter(it => {
+            const w = wb[it.id];
+            return w && !w.mastered && (w.nextDue || state.today) <= state.today && (w.stage || 0) > 0;
+          }),
+          rng
+        );
+        const markRev = it => ({ fromWrong: true, isNew: false, reviewStreak: (wb[it.id] && wb[it.id].streak) || 0 });
+        revCounts[type] += takeFrom(type, urgentDue, maxWrong, markRev);
+        if (revCounts[type] < maxWrong) {
+          revCounts[type] += takeFrom(type, intervalDue, maxWrong - revCounts[type], markRev);
+        }
+      });
+
+      // Pass 2: fill remaining slots with unseen first, then least-seen / oldest items
+      ['choice', 'judge', 'fill'].forEach(type => {
+        const pool = BANK[type];
+        const totalCount = DAILY_COUNTS[type];
+        const unseen = shuffle(
+          pool.filter(it => !chosenIds[type].has(it.id) && !(seenMap[it.id] && seenMap[it.id].n > 0)),
+          rng
+        );
+        newCounts[type] += takeFrom(type, unseen, totalCount - buckets[type].length, () => ({ fromWrong: false, isNew: true, reviewStreak: 0 }));
+
+        if (buckets[type].length < totalCount) {
+          const rest = shuffle(pool.filter(it => !chosenIds[type].has(it.id)), rng).sort((a, b) => {
+            const sa = seenMap[a.id] || { n: 0, lastAt: '0000-00-00' };
+            const sb = seenMap[b.id] || { n: 0, lastAt: '0000-00-00' };
+            if (sa.n !== sb.n) return sa.n - sb.n;
+            return (sa.lastAt || '').localeCompare(sb.lastAt || '');
+          });
+          takeFrom(type, rest, totalCount - buckets[type].length, () => ({ fromWrong: false, isNew: false, reviewStreak: 0 }));
+        }
+
+        if (buckets[type].length < totalCount) {
+          const fallback = shuffle(pool.filter(it => !chosenIds[type].has(it.id)), rng);
+          for (const item of fallback) {
+            if (buckets[type].length >= totalCount) break;
+            chosenIds[type].add(item.id);
+            const w = wb[item.id];
+            const fw = !!(w && !w.mastered && (w.nextDue || state.today) <= state.today);
+            const isN = !(seenMap[item.id] && seenMap[item.id].n > 0);
+            buckets[type].push({ item, fromWrong: fw, isNew: !fw && isN, reviewStreak: fw ? (w.streak || 0) : 0 });
+            if (fw) revCounts[type]++;
+            else if (isN) newCounts[type]++;
+          }
+        }
+      });
+
       const truths = shuffle(
         Array.from({ length: DAILY_COUNTS.judge }, (_, i) => i < Math.floor(DAILY_COUNTS.judge / 2)),
         rng
       );
 
       const all = [
-        ...pickedFill.map(buildFillInstance),
-        ...pickedJudge.map((it, idx) => buildJudgeInstance(it, truths[idx], rng)),
-        ...pickedChoice.map(it => buildChoiceInstance(it, rng)),
+        ...buckets.fill.map(x => buildFillInstance(x.item, x)),
+        ...buckets.judge.map((x, idx) => buildJudgeInstance(x.item, truths[idx], rng, x)),
+        ...buckets.choice.map(x => buildChoiceInstance(x.item, rng, x)),
       ];
-
-      // Shuffle ALL 80 questions together!
-      return shuffle(all, rng).map((q, idx) => ({ ...q, pos: idx }));
+      const quiz = shuffle(all, rng).map((q, idx) => ({ ...q, pos: idx }));
+      const stats = {
+        reviewCount: revCounts.fill + revCounts.judge + revCounts.choice,
+        newCount: newCounts.fill + newCounts.judge + newCounts.choice,
+      };
+      return { quiz, stats };
     }
 
-    function generateWrongRetryQuiz() {
-      const seedStr = `retry-${Date.now()}`;
+    function generateWrongRetryQuiz(mode = 'due') {
+      const seedStr = `retry-${mode}-${Date.now()}`;
       const rng = makeRng(seedStr);
-      const ids = Object.keys(state.store.wrongBook).filter(id => BANK_MAP[id]);
+      const wb = state.store.wrongBook;
+      const ids = Object.keys(wb).filter(id => {
+        if (!BANK_MAP[id]) return false;
+        const st = wrongStatus(wb[id]);
+        if (mode === 'due') return st === 'due';
+        return st === 'due' || st === 'wait';
+      });
       const built = ids.map(id => {
         const src = BANK_MAP[id];
-        if (src.type === 'fill') return buildFillInstance(src);
-        if (src.type === 'choice') return buildChoiceInstance(src, rng);
-        if (src.type === 'judge') return buildJudgeInstance(src, rng() < 0.5, rng);
+        const meta = { fromWrong: true, isNew: false, reviewStreak: (wb[id] && wb[id].streak) || 0 };
+        if (src.type === 'fill') return buildFillInstance(src, meta);
+        if (src.type === 'choice') return buildChoiceInstance(src, rng, meta);
+        if (src.type === 'judge') return buildJudgeInstance(src, rng() < 0.5, rng, meta);
         return null;
       }).filter(Boolean);
       return shuffle(built, rng).map((q, idx) => ({ ...q, pos: idx }));
     }
 
+    function markSeenForQuiz(quiz) {
+      if (!state.store.seenMap) state.store.seenMap = {};
+      quiz.forEach(q => {
+        const cur = state.store.seenMap[q.id] || { n: 0, lastAt: '' };
+        state.store.seenMap[q.id] = { n: cur.n + 1, lastAt: state.today };
+      });
+    }
+
     function loadDailySession() {
       state.retryMode = false;
-      state.quiz = generateDailyQuiz(sessionKey());
+      state.retryLabel = '';
+      const k = sessionKey();
+      const sess = state.store.sessions[k];
+      if (sess && Array.isArray(sess.plan) && sess.plan.length > 0) {
+        state.quiz = hydratePlan(sess.plan);
+      } else if (sess && sess.answers && Object.keys(sess.answers).length > 0) {
+        // Legacy v1 in-progress session: keep exact legacy draw so saved answer indices stay aligned!
+        state.quiz = generateDailyQuiz(k);
+        sess.plan = state.quiz.map(serializePlanItem);
+        sess.stats = { reviewCount: 0, newCount: 0 };
+        saveStore();
+      } else {
+        const { quiz, stats } = generateSmartDailyQuiz(k);
+        state.quiz = quiz;
+        state.store.sessions[k] = {
+          plan: quiz.map(serializePlanItem),
+          answers: {},
+          stats,
+        };
+        markSeenForQuiz(quiz);
+        saveStore();
+      }
       state.filter = 'all';
       state.curPos = 0;
     }
 
-    // ==================== Wrong Book Helpers ====================
+    // ==================== Spaced-Repetition Wrong Book Helpers ====================
     function recordResult(q, ok) {
       const wb = state.store.wrongBook;
       if (ok) {
-        if (wb[q.id]) {
-          wb[q.id].streak = (wb[q.id].streak || 0) + 1;
-          wb[q.id].lastAt = state.today;
-          if (state.retryMode && wb[q.id].streak >= 2) {
-            delete wb[q.id];
-            toast('连续答对 2 次，已移出错题本');
+        if (wb[q.id] && !wb[q.id].mastered) {
+          const w = wb[q.id];
+          const wasDue = (w.nextDue || state.today) <= state.today;
+          // Advance interval stage if it's due today, or if practicing in dedicated review mode
+          if (wasDue || state.retryMode || q.fromWrong) {
+            w.streak = (w.streak || 0) + 1;
+            w.reviews = (w.reviews || 0) + 1;
+            w.lastAt = state.today;
+            if (w.streak >= MASTER_STREAK) {
+              w.mastered = true;
+              w.stage = MASTER_STREAK;
+              w.nextDue = '';
+              toast('答对 3 轮，已掌握归档 ✓');
+            } else {
+              w.stage = Math.min(REVIEW_INTERVALS.length - 1, w.streak);
+              const gap = REVIEW_INTERVALS[w.stage] || 1;
+              w.nextDue = addDays(state.today, gap);
+              toast(`复习通过 ${w.streak}/${MASTER_STREAK}（${gap === 1 ? '明天' : gap + '天后'}再巩固）`);
+            }
           }
         }
       } else {
+        const prev = wb[q.id];
         wb[q.id] = {
-          count: ((wb[q.id] && wb[q.id].count) || 0) + 1,
+          count: ((prev && prev.count) || 0) + 1,
+          stage: 0,
           streak: 0,
+          nextDue: state.today,   // Immediately eligible for next set & tomorrow!
           lastAt: state.today,
           type: q.type,
+          mastered: false,
+          reviews: (prev && prev.reviews) || 0,
         };
       }
-      // Update daily check-in when at least 10 answered (or all answered)
       if (!state.retryMode) {
         const ansCount = Object.keys(getSessionAnswers()).length;
         if (ansCount >= state.quiz.length) {
@@ -1874,7 +2375,9 @@
       for (let i = 0; i < quiz.length; i++) {
         const q = quiz[i];
         if (state.filter === 'all') out.push(i);
-        else if (state.filter === 'wrong') {
+        else if (state.filter === 'review') {
+          if (q.fromWrong) out.push(i);
+        } else if (state.filter === 'wrong') {
           if (ans[i] && ans[i].ok === false) out.push(i);
         } else if (q.type === state.filter) out.push(i);
       }
@@ -1940,7 +2443,10 @@
       const ans = getSessionAnswers();
       const rec = ans[q.pos];
       const isMem = state.mode === 'mem';
-      const inWrong = !!state.store.wrongBook[q.id];
+      const inWrong = !!(state.store.wrongBook[q.id] && !state.store.wrongBook[q.id].mastered);
+      const reviewTagHtml = q.fromWrong
+        ? `<span class="review-pill">↻ 回炉 ${q.reviewStreak || 0}/${MASTER_STREAK}</span>`
+        : (q.isNew && !state.retryMode ? `<span class="new-pill">新题</span>` : '');
       const cardCls = ['q-card'];
       if (!isMem && rec) cardCls.push(rec.ok ? 'is-ok' : 'is-bad');
 
@@ -2041,13 +2547,14 @@
 
       return `<article class="${cardCls.join(' ')}" data-card="${q.pos}">
         <div class="q-meta">
-          <div class="q-meta-left">
+          <div class="q-meta-left" style="gap:6px;">
             <span class="q-idx">${displayIdx + 1} <span>/ ${totalDisplay}</span></span>
             <span class="type-tag type-${q.type}">${typeLabel(q.type)}</span>
-            <span class="src-tag">原题 ${q.id}</span>
+            ${reviewTagHtml}
+            <span class="src-tag">${q.id}</span>
           </div>
           <button class="wrong-flag ${inWrong ? 'saved' : ''}" data-act="toggle-wrong" data-qid="${q.id}" data-qtype="${q.type}">
-            ${inWrong ? '★ 已在错题本' : '☆ 收藏错题'}
+            ${inWrong ? '★ 已收录' : '☆ 收藏'}
           </button>
         </div>
         ${bodyHtml}
@@ -2083,22 +2590,37 @@
       document.getElementById('hp-bad').style.width = total ? (bad / total * 100) + '%' : '0%';
 
       document.getElementById('badge-daily').textContent = `${done}/${total}`;
-      const wbCount = Object.keys(state.store.wrongBook).length;
+      const wc = getWrongCounts();
       const wbBadge = document.getElementById('badge-wrong');
-      wbBadge.textContent = String(wbCount);
-      wbBadge.classList.toggle('alert', wbCount > 0);
+      wbBadge.textContent = String(wc.due > 0 ? wc.due : wc.unmastered);
+      wbBadge.classList.toggle('alert', wc.due > 0);
+
+      const revTotal = quiz.filter(q => q.fromWrong).length;
+      const newTotal = quiz.filter(q => q.isNew && !q.fromWrong).length;
+      const cycleTotal = Math.max(0, total - revTotal - newTotal);
 
       document.getElementById('hero-date').textContent = state.retryMode
-        ? `错题专项 · 共 ${total} 题`
+        ? `${state.retryLabel || '错题专项'} · 共 ${total} 题`
         : `${state.today} · 第 ${state.setIdx} 套`;
       document.getElementById('hero-title').textContent = state.retryMode
-        ? '错题重练中（连对 2 次自动移除）'
+        ? '错题间隔复习（答对满 3 轮掌握）'
         : (done === total && total > 0 ? '今日练习已完成！' : `今日 ${total} 题 · 乱序混练`);
+      const descParts = [];
+      if (state.retryMode) {
+        descParts.push('答错留待次套巩固 · 连续答对自动延长间隔');
+      } else {
+        if (revTotal > 0) descParts.push(`含 ${revTotal} 道错题回炉`);
+        if (newTotal > 0) descParts.push(`${newTotal} 道新题`);
+        if (cycleTotal > 0) descParts.push(`${cycleTotal} 道轮换题`);
+        if (revTotal === 0 && newTotal === 0) descParts.push('全题库乱序循环 · 同日零重复');
+      }
+      document.getElementById('hero-desc').textContent = descParts.join(' · ');
 
       document.getElementById('fc-all').textContent = String(total);
       document.getElementById('fc-fill').textContent = String(byType.fill.tot);
       document.getElementById('fc-judge').textContent = String(byType.judge.tot);
       document.getElementById('fc-choice').textContent = String(byType.choice.tot);
+      document.getElementById('fc-review').textContent = String(revTotal);
       document.getElementById('fc-wrong').textContent = String(bad);
 
       // Update filter button active states
@@ -2114,15 +2636,15 @@
         banner.innerHTML = `
           <div style="font-size:13px; color:var(--ink-faint); font-weight:600; letter-spacing:0.06em;">${state.retryMode ? '错题重练结果' : '今日成绩单'}</div>
           <div class="done-score">${pct}%</div>
-          <div class="done-sub">答对 ${ok} 题 · 答错 ${bad} 题 · 共 ${total} 题</div>
+          <div class="done-sub">答对 ${ok} 题 · 答错 ${bad} 题（已自动加入下套复习队列）</div>
           <div class="done-grid">
             <div class="done-box"><b>${byType.fill.ok}/${byType.fill.tot}</b><span>填空</span></div>
             <div class="done-box"><b>${byType.judge.ok}/${byType.judge.tot}</b><span>判断</span></div>
             <div class="done-box"><b>${byType.choice.ok}/${byType.choice.tot}</b><span>选择</span></div>
           </div>
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-            ${bad > 0 ? `<button class="btn-primary" id="done-see-wrong">只看本套错题 (${bad})</button>` : ''}
-            <button class="btn-secondary" id="done-next-set">${state.retryMode ? '返回今日练习' : '再来一套新题'}</button>
+            ${bad > 0 ? `<button class="btn-secondary" id="done-see-wrong">回看本套错题 (${bad})</button>` : ''}
+            <button class="btn-primary" id="done-next-set">${state.retryMode ? '返回今日练习' : '再来一套（混入错题）'}</button>
           </div>`;
         const b1 = document.getElementById('done-see-wrong');
         if (b1) b1.onclick = () => { state.filter = 'wrong'; state.curPos = 0; renderDaily(); };
@@ -2140,6 +2662,7 @@
       const cellsHtml = quiz.map((q, i) => {
         const r = ans[i];
         const cls = ['sheet-cell', `t-${q.type}`];
+        if (q.fromWrong) cls.push('is-review');
         if (r) cls.push(r.ok ? 's-ok' : 's-bad');
         if (state.layout === 'card' && i === curRealPos) cls.push('is-cur');
         return `<button class="${cls.join(' ')}" data-act="jump" data-qpos="${i}" aria-label="第${i + 1}题">${i + 1}</button>`;
@@ -2213,35 +2736,76 @@
       document.getElementById('view-list').classList.toggle('active', state.layout === 'list');
     }
 
-    // ==================== Wrong Book Rendering ====================
+    // ==================== Wrong Book & Spaced Review Rendering ====================
     function renderWrongBook() {
       const wb = state.store.wrongBook;
-      const ids = Object.keys(wb).filter(id => BANK_MAP[id]);
-      const counts = { all: ids.length, fill: 0, judge: 0, choice: 0 };
-      ids.forEach(id => { counts[BANK_MAP[id].type]++; });
+      const allIds = Object.keys(wb).filter(id => BANK_MAP[id]);
+      const wc = getWrongCounts();
+
+      document.getElementById('rv-due').textContent = wc.due;
+      document.getElementById('rv-wait').textContent = wc.wait;
+      document.getElementById('rv-mastered').textContent = wc.mastered;
+      document.getElementById('btn-retry-due').textContent = `专攻今日到期 (${wc.due})`;
+      document.getElementById('btn-retry-due').disabled = wc.due === 0;
+      document.getElementById('btn-retry-wrong').textContent = `未掌握循环练 (${wc.unmastered})`;
+      document.getElementById('btn-retry-wrong').disabled = wc.unmastered === 0;
+
+      document.getElementById('wsc-due').textContent = wc.due;
+      document.getElementById('wsc-wait').textContent = wc.wait;
+      document.getElementById('wsc-mastered').textContent = wc.mastered;
+      document.getElementById('wsc-all').textContent = wc.total;
+
+      const wbBadge = document.getElementById('badge-wrong');
+      wbBadge.textContent = String(wc.due > 0 ? wc.due : wc.unmastered);
+      wbBadge.classList.toggle('alert', wc.due > 0);
+
+      document.querySelectorAll('#wrong-stage-filters .chip').forEach(c => {
+        c.classList.toggle('active', c.dataset.wsfilter === state.wrongStageFilter);
+      });
+
+      const stageFiltered = allIds.filter(id => {
+        if (state.wrongStageFilter === 'all') return true;
+        return wrongStatus(wb[id]) === state.wrongStageFilter;
+      });
+      const counts = { all: stageFiltered.length, fill: 0, judge: 0, choice: 0 };
+      stageFiltered.forEach(id => { counts[BANK_MAP[id].type]++; });
       document.getElementById('wc-all').textContent = counts.all;
       document.getElementById('wc-fill').textContent = counts.fill;
       document.getElementById('wc-judge').textContent = counts.judge;
       document.getElementById('wc-choice').textContent = counts.choice;
-      document.getElementById('badge-wrong').textContent = counts.all;
-      document.getElementById('badge-wrong').classList.toggle('alert', counts.all > 0);
       document.querySelectorAll('#wrong-filters .chip').forEach(c => {
         c.classList.toggle('active', c.dataset.wfilter === state.wrongFilter);
       });
 
       const stage = document.getElementById('wrong-stage');
-      const filtered = ids.filter(id => state.wrongFilter === 'all' || BANK_MAP[id].type === state.wrongFilter);
+      const filtered = stageFiltered
+        .filter(id => state.wrongFilter === 'all' || BANK_MAP[id].type === state.wrongFilter)
+        .sort((a, b) => {
+          const wa = wb[a], wbItem = wb[b];
+          const oa = wrongStatus(wa) === 'due' ? 0 : (wrongStatus(wa) === 'wait' ? 1 : 2);
+          const ob = wrongStatus(wbItem) === 'due' ? 0 : (wrongStatus(wbItem) === 'wait' ? 1 : 2);
+          if (oa !== ob) return oa - ob;
+          return (wa.nextDue || '9999').localeCompare(wbItem.nextDue || '9999');
+        });
+
       if (!filtered.length) {
-        stage.innerHTML = `<div class="empty-state">
-          <h3>${ids.length ? '该题型暂无错题' : '错题本空空如也'}</h3>
-          <p>在「今日练习」中答错、查看答案或手动收藏的题目会自动收录到这里。</p>
-        </div>`;
+        const msg = state.wrongStageFilter === 'due'
+          ? '今天没有到期的错题，可以直接去「今日练习」刷题！'
+          : (state.wrongStageFilter === 'wait'
+            ? '暂无处于间隔巩固期的题目。'
+            : (state.wrongStageFilter === 'mastered'
+              ? '错题连续答对 3 轮后会自动归档到这里。'
+              : '在「今日练习」中答错、查看答案或手动收藏的题目会自动收录到这里，并自动混入下一套练习。'));
+        stage.innerHTML = `<div class="empty-state"><h3>${allIds.length ? '当前筛选下暂无题目' : '复习池空空如也'}</h3><p>${msg}</p></div>`;
         return;
       }
 
       stage.innerHTML = filtered.map(id => {
         const it = BANK_MAP[id];
         const meta = wb[id];
+        const due = formatDueLabel(meta);
+        const stCount = Math.min(MASTER_STREAK, meta.streak || 0);
+        const dots = `<span class="rv-dots" title="掌握进度 ${stCount}/${MASTER_STREAK}">${[0,1,2].map(i => `<i class="${i < stCount ? 'on' : ''}"></i>`).join('')}</span>`;
         let body = '';
         if (it.type === 'fill') {
           const filled = rich(it.s).replace(/\{\{B(\d+)\}\}/g, (_, k) => `<span class="blank-pill memorize">${rich(it.a[Number(k)])}</span>`);
@@ -2260,10 +2824,11 @@
           <div class="q-meta" style="margin-bottom:8px;">
             <div class="q-meta-left">
               <span class="type-tag type-${it.type}">${typeLabel(it.type)}</span>
-              <span class="src-tag">原题 ${it.id}</span>
-              <span style="font-size:12px; color:var(--bad); font-weight:600;">错 ${meta.count} 次</span>
+              <span class="due-tag ${due.cls}">${due.text}</span>
+              ${dots}
+              <span class="src-tag">原题 ${it.id} · 错${meta.count}次</span>
             </div>
-            <button class="wrong-flag" data-act="remove-wrong" data-qid="${it.id}">移除</button>
+            <button class="wrong-flag" data-act="remove-wrong" data-qid="${it.id}">${meta.mastered ? '重新复习' : '移出'}</button>
           </div>
           ${body}
         </div>`;
@@ -2413,7 +2978,7 @@
 
     function triggerNewSet() {
       const done = Object.keys(state.store.sessions[sessionKey()]?.answers || {}).length;
-      if (done > 0 && !confirm(`当前第 ${state.setIdx} 套已作答 ${done} 题，确定要重新随机抽一套全新的 80 题吗？（历史错题本会保留）`)) {
+      if (done > 0 && done < activeQuiz().length && !confirm(`当前第 ${state.setIdx} 套已作答 ${done} 题，确定要生成新一套 80 题吗？（已答错的题会自动混入下一套）`)) {
         return;
       }
       state.setIdx = (state.store.setIdxByDate[state.today] || 1) + 1;
@@ -2421,7 +2986,10 @@
       saveStore();
       loadDailySession();
       renderDaily();
-      toast(`已生成今日第 ${state.setIdx} 套（80 题已打乱）`);
+      const s = state.store.sessions[sessionKey()]?.stats || { reviewCount: 0, newCount: 0 };
+      toast(s.reviewCount > 0
+        ? `第 ${state.setIdx} 套：含 ${s.reviewCount} 道错题回炉 · ${s.newCount} 道新题`
+        : `已生成今日第 ${state.setIdx} 套（80 题已打乱）`);
     }
 
     function switchTab(tab) {
@@ -2464,6 +3032,22 @@
       if (wfBtn) {
         state.wrongFilter = wfBtn.dataset.wfilter;
         renderWrongBook();
+        return;
+      }
+
+      const wsBtn = e.target.closest('#wrong-stage-filters .chip');
+      if (wsBtn) {
+        state.wrongStageFilter = wsBtn.dataset.wsfilter;
+        renderWrongBook();
+        return;
+      }
+
+      const rBtn = e.target.closest('#opt-ratio button');
+      if (rBtn) {
+        state.store.reviewRatio = Number(rBtn.dataset.ratio);
+        saveStore();
+        syncRatioButtons();
+        toast(`下套卷错题混入比例：${state.store.reviewRatio === 0 ? '关闭' : Math.round(state.store.reviewRatio * 100) + '%'}`);
         return;
       }
 
@@ -2516,20 +3100,37 @@
         }
       } else if (act === 'toggle-wrong') {
         const qid = actEl.dataset.qid;
-        if (state.store.wrongBook[qid]) {
+        const w = state.store.wrongBook[qid];
+        if (w && !w.mastered) {
           delete state.store.wrongBook[qid];
-          toast('已移出错题本');
+          toast('已移出复习池');
         } else {
-          state.store.wrongBook[qid] = { count: 1, streak: 0, lastAt: state.today, type: actEl.dataset.qtype };
-          toast('已加入错题本');
+          state.store.wrongBook[qid] = {
+            count: ((w && w.count) || 0) + 1,
+            stage: 0,
+            streak: 0,
+            nextDue: state.today,
+            lastAt: state.today,
+            type: actEl.dataset.qtype,
+            mastered: false,
+            reviews: (w && w.reviews) || 0,
+          };
+          toast('已加入待复习（下套自动混入）');
         }
         saveStore();
         renderDaily();
       } else if (act === 'remove-wrong') {
-        delete state.store.wrongBook[actEl.dataset.qid];
+        const qid = actEl.dataset.qid;
+        const w = state.store.wrongBook[qid];
+        if (w && w.mastered) {
+          w.mastered = false; w.stage = 0; w.streak = 0; w.nextDue = state.today;
+          toast('已放回待复习（下套自动混入）');
+        } else {
+          delete state.store.wrongBook[qid];
+          toast('已移出');
+        }
         saveStore();
         renderWrongBook();
-        toast('已移除');
       } else if (act === 'jump') {
         document.getElementById('modal-sheet').classList.add('hidden');
         if (state.layout === 'list') {
@@ -2624,8 +3225,15 @@
       saveStore();
       applyTheme();
     };
+    function syncRatioButtons() {
+      const r = String(state.store.reviewRatio);
+      document.querySelectorAll('#opt-ratio button').forEach(b => {
+        b.classList.toggle('active', b.dataset.ratio === r);
+      });
+    }
     document.getElementById('btn-settings').onclick = () => {
       document.getElementById('opt-auto-next').checked = !!state.store.autoNext;
+      syncRatioButtons();
       document.getElementById('modal-settings').classList.remove('hidden');
     };
     document.getElementById('opt-auto-next').onchange = e => {
@@ -2668,7 +3276,7 @@
       reader.onload = () => {
         try {
           const imported = JSON.parse(reader.result);
-          state.store = { ...defaultStore(), ...imported };
+          state.store = migrateStore(imported);
           state.setIdx = state.store.setIdxByDate[state.today] || 1;
           saveStore();
           applyTheme();
@@ -2684,11 +3292,12 @@
       e.target.value = '';
     };
 
-    // Wrong book actions
-    document.getElementById('btn-retry-wrong').onclick = () => {
-      const retryQuiz = generateWrongRetryQuiz();
-      if (!retryQuiz.length) { toast('错题本为空，无需重练'); return; }
+    // Wrong book & spaced review actions
+    function startReviewSession(mode, label) {
+      const retryQuiz = generateWrongRetryQuiz(mode);
+      if (!retryQuiz.length) { toast(mode === 'due' ? '今日暂无到期错题' : '复习池为空'); return; }
       state.retryMode = true;
+      state.retryLabel = label;
       state.retryQuiz = retryQuiz;
       state.retryAnswers = {};
       state.filter = 'all';
@@ -2696,17 +3305,40 @@
       state.layout = 'card';
       state.curPos = 0;
       switchTab('daily');
-      toast(`已开启错题重练（${retryQuiz.length} 题）`);
-    };
+      toast(`已开启${label}（${retryQuiz.length} 题）`);
+    }
+    document.getElementById('btn-retry-due').onclick = () => startReviewSession('due', '到期错题专攻');
+    document.getElementById('btn-retry-wrong').onclick = () => startReviewSession('all', '未掌握循环练');
     document.getElementById('btn-clear-wrong').onclick = () => {
       if (!Object.keys(state.store.wrongBook).length) return;
-      if (!confirm('确定要清空全部错题本记录吗？')) return;
+      if (!confirm('确定要清空全部错题复习记录吗？（不可恢复）')) return;
       state.store.wrongBook = {};
       saveStore();
       renderWrongBook();
       renderStatsAndSheets();
-      toast('错题本已清空');
+      toast('复习记录已清空');
     };
+
+    // Mobile swipe left/right on question card (native-like thumb navigation!)
+    let touchX0 = null, touchY0 = null, touchValid = false;
+    const qStageEl = document.getElementById('question-stage');
+    qStageEl.addEventListener('touchstart', e => {
+      if (state.layout !== 'card' || e.touches.length !== 1) { touchValid = false; return; }
+      if (e.target.closest('input, textarea, .opt-list')) { touchValid = false; return; }
+      touchX0 = e.touches[0].clientX;
+      touchY0 = e.touches[0].clientY;
+      touchValid = true;
+    }, { passive: true });
+    qStageEl.addEventListener('touchend', e => {
+      if (!touchValid || state.layout !== 'card' || !e.changedTouches.length) return;
+      touchValid = false;
+      const dx = e.changedTouches[0].clientX - touchX0;
+      const dy = e.changedTouches[0].clientY - touchY0;
+      if (Math.abs(dx) >= 64 && Math.abs(dx) > Math.abs(dy) * 2.2) {
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }, { passive: true });
 
     // Bank search
     const bSearch = document.getElementById('bank-search');
@@ -2727,6 +3359,19 @@
       state.bankShowAns = !state.bankShowAns;
       renderBank();
     };
+
+    // Refresh automatically if app stays open in background on iOS across midnight
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || state.retryMode) return;
+      const nowDay = todayStr();
+      if (nowDay !== state.today) {
+        state.today = nowDay;
+        state.setIdx = state.store.setIdxByDate[nowDay] || 1;
+        loadDailySession();
+        renderDaily();
+        toast(`新的一天 ${nowDay}，已生成今日 80 题（已自动混入到期错题）`);
+      }
+    });
 
     // Init
     applyTheme();
